@@ -51,20 +51,74 @@
       <section class="space-y-4">
         <h2 class="text-lg font-bold text-forest-900">Identitas</h2>
 
-        <div>
-          <label for="nama" class="block text-sm font-semibold">Nama lengkap <span class="text-red-600">*</span></label>
-          <input id="nama" type="text" autocomplete="name" placeholder="Contoh: Budi Santoso"
-                 class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base outline-none transition focus:border-forest-600 focus:ring-2 focus:ring-forest-200">
-          <p id="err-nama" class="mt-1 hidden text-xs text-red-600"></p>
-        </div>
+        <!-- Nama Mahasiswa -->
+<div>
+  <label for="nama" class="block text-sm font-medium text-slate-700">
+    Nama Lengkap
+  </label>
+  <select
+    id="nama"
+    class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base outline-none transition focus:border-forest-600 focus:ring-2 focus:ring-forest-200"
+  >
+    <option value="">-- Pilih Nama Mahasiswa --</option>
+    <option value="BRILIANT ARTIKNIHA KAYLA MAULIDYA" data-nim="250311100001">BRILIANT ARTIKNIHA KAYLA MAULIDYA</option>
+    <option value="BUNGA TRI AGUSTINA" data-nim="250311100005">BUNGA TRI AGUSTINA</option>
+    <option value="KHOLIFAH" data-nim="250311100006">KHOLIFAH</option>
+    <option value="SADIRA RAFA MARITZA" data-nim="250311100007">SADIRA RAFA MARITZA</option>
+    <option value="NILA" data-nim="250311100008">NILA</option>
+    <option value="ANDIKHA PUTRA PRATAMA YULFIKY" data-nim="250311100009">ANDIKHA PUTRA PRATAMA YULFIKY</option>
+    <option value="SHAKTI ESA POUNDRA" data-nim="250311100010">SHAKTI ESA POUNDRA</option>
+    <option value="SETIAWAN" data-nim="250311100011">SETIAWAN</option>
+    <option value="RAMZY MAULANA" data-nim="250311100012">RAMZY MAULANA</option>
+    <option value="MUHAMMAD ROFIQ RIZKI ARDIANSYAH" data-nim="250311100013">MUHAMMAD ROFIQ RIZKI ARDIANSYAH</option>
+    <option value="SUTAN HAIDAR ATTABIG" data-nim="250311100014">SUTAN HAIDAR ATTABIG</option>
+    <option value="ANDI CHOIRON MAULIDIYANTO" data-nim="250311100015">ANDI CHOIRON MAULIDIYANTO</option>
+    <option value="REVALDI NOVAL ANGGARA TIO" data-nim="250311100016">REVALDI NOVAL ANGGARA TIO</option>
+    <option value="DWIKI ARINDITO" data-nim="250311100017">DWIKI ARINDITO</option>
+    <option value="MARTIN AFRILIAN PUTRA" data-nim="250311100018">MARTIN AFRILIAN PUTRA</option>
+    <option value="ALFINA NUR LAILY" data-nim="250311100020">ALFINA NUR LAILY</option>
+    <option value="IKHWANUL MU MININ" data-nim="250311100021">IKHWANUL MU MININ</option>
+    <option value="MOHAMMAD HAIKAL FA'IS" data-nim="250311100022">MOHAMMAD HAIKAL FA'IS</option>
+    <option value="MUHAMMAD SALMAN AL FARISY" data-nim="250311100023">MUHAMMAD SALMAN AL FARISY</option>
+    <option value="MARIA FITRIANA DEWI" data-nim="250311100024">MARIA FITRIANA DEWI</option>
+    <option value="MUHAMMAD LATHIFUL ABDILLAH" data-nim="250311100026">MUHAMMAD LATHIFUL ABDILLAH</option>
+    <option value="EKA SALSABILA" data-nim="250311100027">EKA SALSABILA</option>
+    <option value="ZENDI WISNU ADI SAPUTRA" data-nim="250311100028">ZENDI WISNU ADI SAPUTRA</option>
+    <option value="ACH. ROFIQ ANSORI" data-nim="250311100029">ACH. ROFIQ ANSORI</option>
+    <option value="MOCHAMAD AZRIL AINNUR ROZIQIN" data-nim="250311100030">MOCHAMAD AZRIL AINNUR ROZIQIN</option>
+    <option value="ZAHRA JOHAR DWI ADIRATNA" data-nim="250311100031">ZAHRA JOHAR DWI ADIRATNA</option>
+    <option value="SINDI AULIA AGUSTINA" data-nim="250311100032">SINDI AULIA AGUSTINA</option>
+    <option value="SITI NUR JANAH" data-nim="250311100033">SITI NUR JANAH</option>
+    <option value="SIDAN IBRAHIM" data-nim="250311100034">SIDAN IBRAHIM</option>
+    <option value="SUS LINDA RIANTI" data-nim="250311100035">SUS LINDA RIANTI</option>
+    <option value="AULIA RAHMA DILLA ARIYANI" data-nim="250311100036">AULIA RAHMA DILLA ARIYANI</option>
+    <option value="RHENDY PUGUH DANUR WENDA" data-nim="250311100037">RHENDY PUGUH DANUR WENDA</option>
+    <option value="FANI FATMAWATI" data-nim="250311100038">FANI FATMAWATI</option>
+    <option value="M.PUTRA FERDIANSYAH" data-nim="250311100039">M.PUTRA FERDIANSYAH</option>
+    <option value="MUHAMAD IBNU RAFI" data-nim="250311100040">MUHAMAD IBNU RAFI</option>
+    <option value="##" data-nim="250311100000">## (Uji Coba)</option>
+  </select>
+  <p id="nama-error" class="mt-1 text-xs text-red-600"></p>
+</div>
 
-        <div>
-          <label for="nim" class="block text-sm font-semibold">NIM <span class="text-red-600">*</span></label>
-          <input id="nim" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Contoh: 210411100123"
-                 class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base outline-none transition focus:border-forest-600 focus:ring-2 focus:ring-forest-200">
-          <p class="mt-1 text-xs text-slate-500">Hanya angka.</p>
-          <p id="err-nim" class="mt-1 hidden text-xs text-red-600"></p>
-        </div>
+<!-- NIM -->
+<div>
+  <label for="nim" class="block text-sm font-medium text-slate-700">
+    NIM
+  </label>
+  <input
+    id="nim"
+    type="text"
+    inputmode="numeric"
+    readonly
+    placeholder="NIM terisi otomatis"
+    class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-100 px-3 py-2.5 text-base outline-none"
+  >
+  <p class="mt-1 text-xs text-slate-500">
+    NIM akan terisi otomatis setelah nama dipilih.
+  </p>
+  <p id="nim-error" class="mt-1 text-xs text-red-600"></p>
+</div>
       </section>
 
       <section class="space-y-4">
@@ -213,15 +267,26 @@
     setErr(f.key, err);
   }
 
-  $('nim').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, ''); setErr('nim', ''); });
-  $('nama').addEventListener('input', () => setErr('nama', ''));
+  $('nama').addEventListener('change', () => {
+  const option = $('nama').selectedOptions[0];
+
+  $('nim').value = option ? (option.dataset.nim || '') : '';
+
+  setErr('nama', '');
+  setErr('nim', '');
+});
 
   function validateAll() {
     let first = null;
     const nama = $('nama').value.replace(/\s+/g, ' ').trim();
     const nim = $('nim').value.trim();
 
-    if (nama.length < 3) { setErr('nama', 'Nama lengkap wajib diisi.'); first = first || $('nama'); } else setErr('nama', '');
+    if (nama.length < 3 && nama !== '##') {
+  setErr('nama', 'Silakan pilih nama mahasiswa.');
+  first = first || $('nama');
+} else {
+  setErr('nama', '');
+}
     if (!/^\d{5,20}$/.test(nim)) { setErr('nim', 'NIM wajib diisi dan hanya berisi angka.'); first = first || $('nim'); } else setErr('nim', '');
 
     FILES.forEach((f) => {
@@ -325,9 +390,18 @@
   }
 
   function resetForm() {
-    $('form').reset();
-    FILES.forEach((f) => { delete selected[f.key]; paintFile(f, null, ''); setErr(f.key, ''); });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  $('form').reset();
+  $('nim').value = '';
+  $('nama').value = '';
+
+  FILES.forEach((f) => {
+    delete selected[f.key];
+    paintFile(f, null, '');
+    setErr(f.key, '');
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
   }
 
   // ---------- Kirim ----------
