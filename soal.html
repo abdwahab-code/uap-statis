@@ -11,82 +11,48 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
-          colors: {
-            forest: { 50: '#EEF6EA', 100: '#DCEBD5', 200: '#BBD8AF', 500: '#4C9A4F', 600: '#3E8E41', 700: '#2F6F36', 900: '#1F4D2B' },
-            gold: { 400: '#F2B134' }
-          }
+      theme: { extend: {
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+        colors: {
+          forest: { 50:'#EEF6EA', 100:'#DCEBD5', 200:'#BBD8AF', 500:'#4C9A4F', 600:'#3E8E41', 700:'#2F6F36', 900:'#1F4D2B' },
+          gold: { 400:'#F2B134' }
         }
-      }
+      }}
     }
   </script>
 </head>
 <body class="min-h-screen bg-forest-50 font-sans text-slate-800 antialiased">
-  <main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-4 py-10">
+  <main class="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-4 py-10">
     <section class="overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-forest-100">
-      <div class="bg-forest-900 px-6 py-8 text-center text-white sm:px-10">
+      <header class="bg-forest-900 px-6 py-9 text-center text-white sm:px-10">
         <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-2xl" aria-hidden="true">📚</div>
         <p class="text-sm font-semibold uppercase tracking-[0.18em] text-forest-100">Ujian Praktikum</p>
         <h1 class="mt-2 text-2xl font-extrabold sm:text-3xl">Akses Soal Ujian</h1>
-        <p class="mt-2 text-sm text-forest-100">Masukkan password untuk membuka pilihan soal berdasarkan kode.</p>
-      </div>
+        <p class="mt-2 text-sm text-forest-100">Masukkan password yang diberikan untuk membuka soal Anda.</p>
+      </header>
+
       <div class="p-6 sm:p-10">
         <form id="passwordForm" class="mx-auto max-w-md">
           <label for="password" class="block text-sm font-bold text-slate-700">Password akses</label>
           <div class="mt-2 flex gap-2">
-            <input id="password" type="password" autocomplete="current-password" required
+            <input id="password" type="password" autocomplete="off" required
               class="min-w-0 flex-1 rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-forest-600 focus:ring-2 focus:ring-forest-200"
               placeholder="Masukkan password">
-            <button type="submit" id="submitBtn"
-              class="rounded-xl bg-forest-900 px-5 py-3 font-bold text-white transition hover:bg-forest-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-forest-200">
-              Buka
-            </button>
+            <button type="submit" class="rounded-xl bg-forest-900 px-5 py-3 font-bold text-white transition hover:bg-forest-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-forest-200">Buka Soal</button>
           </div>
-          <p id="error" class="mt-3 hidden rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">Password tidak sesuai. Silakan coba lagi.</p>
+          <p id="error" class="mt-3 hidden rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">Password tidak sesuai. Periksa kembali password Anda.</p>
         </form>
 
-        <section id="questionSection" class="mt-8 hidden" aria-live="polite">
-          <div class="mb-5 text-center">
-            <h2 class="text-lg font-extrabold text-forest-900">Pilih Kode Soal</h2>
-            <p class="mt-1 text-sm text-slate-500">Pilih tombol sesuai kode soal yang ditentukan untuk Anda.</p>
-          </div>
-          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <a data-code="A" href="https://drive.google.com/drive/folders/1Ipn8aWc5K9FengwQKacc28GbERfR9P1G?usp=drive_link" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-forest-100 bg-forest-50 p-5 text-center transition hover:-translate-y-0.5 hover:border-forest-500 hover:bg-forest-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-forest-200">
-              <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-forest-900 text-xl font-extrabold text-white transition group-hover:bg-forest-700">A</span>
-              <span class="mt-3 block font-bold text-forest-900">Kode A</span>
-              <span class="mt-1 block text-xs text-slate-500">Buka folder soal</span>
-            </a>
-            <a data-code="B" href="https://drive.google.com/drive/folders/1IGcDdebYFoo8iWoHRBhVLvKvI9aPOXlH?usp=drive_link" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-forest-100 bg-forest-50 p-5 text-center transition hover:-translate-y-0.5 hover:border-forest-500 hover:bg-forest-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-forest-200">
-              <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-forest-900 text-xl font-extrabold text-white transition group-hover:bg-forest-700">B</span>
-              <span class="mt-3 block font-bold text-forest-900">Kode B</span>
-              <span class="mt-1 block text-xs text-slate-500">Buka folder soal</span>
-            </a>
-            <a data-code="C" href="https://drive.google.com/drive/folders/1I7bKWAb5R4U7x0bkd4WkSV6JRgkBpCPo?usp=drive_link" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-forest-100 bg-forest-50 p-5 text-center transition hover:-translate-y-0.5 hover:border-forest-500 hover:bg-forest-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-forest-200">
-              <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-forest-900 text-xl font-extrabold text-white transition group-hover:bg-forest-700">C</span>
-              <span class="mt-3 block font-bold text-forest-900">Kode C</span>
-              <span class="mt-1 block text-xs text-slate-500">Buka folder soal</span>
-            </a>
-            <a data-code="D" href="https://drive.google.com/drive/folders/1SMtdy8Tub0eh8P5O3wT0sTgAXNt7rYZy?usp=drive_link" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-forest-100 bg-forest-50 p-5 text-center transition hover:-translate-y-0.5 hover:border-forest-500 hover:bg-forest-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-forest-200">
-              <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-forest-900 text-xl font-extrabold text-white transition group-hover:bg-forest-700">D</span>
-              <span class="mt-3 block font-bold text-forest-900">Kode D</span>
-              <span class="mt-1 block text-xs text-slate-500">Buka folder soal</span>
-            </a>
-            <a data-code="E" href="https://drive.google.com/drive/folders/1dsuv0oQkvahvweNMylxMKbQXvAmWrela?usp=drive_link" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-forest-100 bg-forest-50 p-5 text-center transition hover:-translate-y-0.5 hover:border-forest-500 hover:bg-forest-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-forest-200">
-              <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-forest-900 text-xl font-extrabold text-white transition group-hover:bg-forest-700">E</span>
-              <span class="mt-3 block font-bold text-forest-900">Kode E</span>
-              <span class="mt-1 block text-xs text-slate-500">Buka folder soal</span>
-            </a>
-            <a data-code="F" href="https://drive.google.com/drive/folders/1seQY1vpquC5uYk__DbAoP3UPZWPI1jjE?usp=drive_link" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-forest-100 bg-forest-50 p-5 text-center transition hover:-translate-y-0.5 hover:border-forest-500 hover:bg-forest-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-forest-200">
-              <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-forest-900 text-xl font-extrabold text-white transition group-hover:bg-forest-700">F</span>
-              <span class="mt-3 block font-bold text-forest-900">Kode F</span>
-              <span class="mt-1 block text-xs text-slate-500">Buka folder soal</span>
-            </a>
-          </div>
-          <div class="mt-6 text-center">
-            <button id="lockBtn" type="button" class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-slate-800">Kunci kembali</button>
-          </div>
+        <section id="downloadPanel" class="mt-8 hidden rounded-2xl border border-forest-200 bg-forest-50 p-6 text-center" aria-live="polite">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-forest-900 text-2xl font-extrabold text-white" id="codeBadge">A</div>
+          <h2 class="mt-4 text-xl font-extrabold text-forest-900" id="panelTitle">Soal Kode A</h2>
+          <p class="mt-2 text-sm text-slate-600">Password berhasil diverifikasi. Tekan tombol di bawah untuk mengunduh soal dalam format PDF.</p>
+          <a id="downloadLink" href="#" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-400 px-5 py-3.5 font-extrabold text-forest-900 shadow-sm transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-forest-200 sm:w-auto">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            Unduh Soal PDF
+          </a>
+          <p class="mt-4 text-xs text-slate-500">Jika unduhan tidak dimulai, pastikan Anda memiliki akses ke dokumen tersebut.</p>
+          <button id="lockBtn" type="button" class="mt-4 rounded-lg px-4 py-2 text-sm font-semibold text-slate-500 transition hover:bg-white hover:text-slate-800">Keluar / Ganti Password</button>
         </section>
       </div>
     </section>
@@ -94,27 +60,64 @@
   </main>
 
   <script>
-    const ACCESS_PASSWORD = 'hihuu';
+    // Password dipasangkan dengan dokumen soal masing-masing.
+    // Tautan export Google Docs akan mengunduh dokumen dalam format PDF.
+    const QUESTION_ACCESS = {
+      hihuuA: {
+        code: 'A',
+        url: 'https://docs.google.com/document/d/1FMia7r_V1MsOzx2Txxsj00RdceItNwHE/export?format=pdf'
+      },
+      hihuuB: {
+        code: 'B',
+        url: 'https://docs.google.com/document/d/1iej9534TYeBmu6TC0oIRC3osJWxVf3-f/export?format=pdf'
+      },
+      hihuuC: {
+        code: 'C',
+        url: 'https://docs.google.com/document/d/1SCbUr1MN6k0-JO2nNqRsrnTfZndEi04H/export?format=pdf'
+      },
+      hihuuD: {
+        code: 'D',
+        url: 'https://docs.google.com/document/d/1rRcOqhACw7cIgBCH8WorkNqN0zqlHWAr/export?format=pdf'
+      },
+      hihuuE: {
+        code: 'E',
+        url: 'https://docs.google.com/document/d/1KI6lhS4FAoXSalSjqmwBFQ4WGLwQnQ8n/export?format=pdf'
+      },
+      hihuuF: {
+        code: 'F',
+        url: 'https://docs.google.com/document/d/1PZtZzHlmR0yI_eMpxe3-djogfJeFiPpr/export?format=pdf'
+      }
+    };
+
     const form = document.getElementById('passwordForm');
     const input = document.getElementById('password');
     const error = document.getElementById('error');
-    const questionSection = document.getElementById('questionSection');
+    const panel = document.getElementById('downloadPanel');
+    const downloadLink = document.getElementById('downloadLink');
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-      if (input.value === ACCESS_PASSWORD) {
-        error.classList.add('hidden');
-        questionSection.classList.remove('hidden');
-        form.classList.add('hidden');
-        input.value = '';
-      } else {
+      const access = QUESTION_ACCESS[input.value.trim()];
+
+      if (!access) {
+        panel.classList.add('hidden');
         error.classList.remove('hidden');
         input.select();
+        return;
       }
+
+      error.classList.add('hidden');
+      document.getElementById('codeBadge').textContent = access.code;
+      document.getElementById('panelTitle').textContent = 'Soal Ujian Kode ' + access.code;
+      downloadLink.href = access.url;
+      downloadLink.setAttribute('download', 'Soal_Ujian_Kode_' + access.code + '.pdf');
+      form.classList.add('hidden');
+      panel.classList.remove('hidden');
+      input.value = '';
     });
 
     document.getElementById('lockBtn').addEventListener('click', function () {
-      questionSection.classList.add('hidden');
+      panel.classList.add('hidden');
       form.classList.remove('hidden');
       error.classList.add('hidden');
       input.value = '';
