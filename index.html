@@ -231,8 +231,16 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function setErr(id, msg) {
-    const el = $('err-' + id);
-    if (msg) { el.textContent = msg; el.classList.remove('hidden'); } else { el.textContent = ''; el.classList.add('hidden'); }
+    const el = $('err-' + id) || $(id + '-error');
+    if (!el) return;
+
+    if (msg) {
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    } else {
+      el.textContent = '';
+      el.classList.add('hidden');
+    }
   }
 
   function checkFile(f, file) {
@@ -390,18 +398,17 @@
   }
 
   function resetForm() {
-  $('form').reset();
-  $('nim').value = '';
-  $('nama').value = '';
+    $('form').reset();
+    $('nim').value = '';
+    $('nama').value = '';
 
-  FILES.forEach((f) => {
-    delete selected[f.key];
-    paintFile(f, null, '');
-    setErr(f.key, '');
-  });
+    FILES.forEach((f) => {
+      delete selected[f.key];
+      paintFile(f, null, '');
+      setErr(f.key, '');
+    });
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // ---------- Kirim ----------
