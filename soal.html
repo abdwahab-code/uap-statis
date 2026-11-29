@@ -46,10 +46,10 @@
         <section id="downloadPanel" class="mt-8 hidden rounded-2xl border border-forest-200 bg-forest-50 p-6 text-center" aria-live="polite">
           <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-forest-900 text-2xl font-extrabold text-white" id="codeBadge">A</div>
           <h2 class="mt-4 text-xl font-extrabold text-forest-900" id="panelTitle">Soal Kode A</h2>
-          <p class="mt-2 text-sm text-slate-600">Password berhasil diverifikasi. Tekan tombol di bawah untuk mengunduh soal dalam format PDF.</p>
+          <p class="mt-2 text-sm text-slate-600">Password berhasil diverifikasi. Tekan tombol di bawah untuk mengunduh soal dalam format Microsoft Word (.docx).</p>
           <a id="downloadLink" href="#" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-400 px-5 py-3.5 font-extrabold text-forest-900 shadow-sm transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-forest-200 sm:w-auto">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-            Unduh Soal PDF
+            Unduh Soal Word (.docx)
           </a>
           <p class="mt-4 text-xs text-slate-500">Jika unduhan tidak dimulai, pastikan Anda memiliki akses ke dokumen tersebut.</p>
           <button id="lockBtn" type="button" class="mt-4 rounded-lg px-4 py-2 text-sm font-semibold text-slate-500 transition hover:bg-white hover:text-slate-800">Keluar / Ganti Password</button>
@@ -61,31 +61,31 @@
 
   <script>
     // Password dipasangkan dengan dokumen soal masing-masing.
-    // Tautan export Google Docs akan mengunduh dokumen dalam format PDF.
+    // Tautan export Google Docs akan mengunduh dokumen dalam format Microsoft Word (.docx).
     const QUESTION_ACCESS = {
       hihuuA: {
         code: 'A',
-        url: 'https://docs.google.com/document/d/1FMia7r_V1MsOzx2Txxsj00RdceItNwHE/export?format=pdf'
+        url: 'https://docs.google.com/document/d/1FMia7r_V1MsOzx2Txxsj00RdceItNwHE/export?format=docx'
       },
       hihuuB: {
         code: 'B',
-        url: 'https://docs.google.com/document/d/1iej9534TYeBmu6TC0oIRC3osJWxVf3-f/export?format=pdf'
+        url: 'https://docs.google.com/document/d/1iej9534TYeBmu6TC0oIRC3osJWxVf3-f/export?format=docx'
       },
       hihuuC: {
         code: 'C',
-        url: 'https://docs.google.com/document/d/1SCbUr1MN6k0-JO2nNqRsrnTfZndEi04H/export?format=pdf'
+        url: 'https://docs.google.com/document/d/1SCbUr1MN6k0-JO2nNqRsrnTfZndEi04H/export?format=docx'
       },
       hihuuD: {
         code: 'D',
-        url: 'https://docs.google.com/document/d/1rRcOqhACw7cIgBCH8WorkNqN0zqlHWAr/export?format=pdf'
+        url: 'https://docs.google.com/document/d/1rRcOqhACw7cIgBCH8WorkNqN0zqlHWAr/export?format=docx'
       },
       hihuuE: {
         code: 'E',
-        url: 'https://docs.google.com/document/d/1KI6lhS4FAoXSalSjqmwBFQ4WGLwQnQ8n/export?format=pdf'
+        url: 'https://docs.google.com/document/d/1KI6lhS4FAoXSalSjqmwBFQ4WGLwQnQ8n/export?format=docx'
       },
       hihuuF: {
         code: 'F',
-        url: 'https://docs.google.com/document/d/1PZtZzHlmR0yI_eMpxe3-djogfJeFiPpr/export?format=pdf'
+        url: 'https://docs.google.com/document/d/1PZtZzHlmR0yI_eMpxe3-djogfJeFiPpr/export?format=docx'
       }
     };
 
@@ -110,7 +110,7 @@
       document.getElementById('codeBadge').textContent = access.code;
       document.getElementById('panelTitle').textContent = 'Soal Ujian Kode ' + access.code;
       downloadLink.href = access.url;
-      downloadLink.setAttribute('download', 'Soal_Ujian_Kode_' + access.code + '.pdf');
+      downloadLink.setAttribute('download', 'Soal_Ujian_Kode_' + access.code + '.docx');
       form.classList.add('hidden');
       panel.classList.remove('hidden');
       input.value = '';
