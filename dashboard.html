@@ -122,6 +122,7 @@
                 <th class="px-4 py-3 font-semibold">No</th>
                 <th class="px-4 py-3 font-semibold">NIM</th>
                 <th class="px-4 py-3 font-semibold">Nama lengkap</th>
+                <th class="px-4 py-3 font-semibold">Kode soal</th>
                 <th class="px-4 py-3 font-semibold">Kelas</th>
                 <th class="px-4 py-3 font-semibold">Status</th>
                 <th class="px-4 py-3 font-semibold">Waktu submit</th>
@@ -295,6 +296,7 @@
         <td class="px-4 py-3 text-slate-500">${i + 1}</td>
         <td class="whitespace-nowrap px-4 py-3 font-mono text-[13px]">${esc(d.nim)}</td>
         <td class="px-4 py-3 font-medium">${esc(d.nama)}</td>
+        <td class="whitespace-nowrap px-4 py-3">${esc(d.kode || '–')}</td>
         <td class="whitespace-nowrap px-4 py-3">${esc(d.kelas || '–')}</td>
         <td class="whitespace-nowrap px-4 py-3">${badge}${ulang}</td>
         <td class="whitespace-nowrap px-4 py-3 text-slate-600">${fmtWaktu(d.waktu)}</td>
@@ -313,8 +315,8 @@
   $('btnRefresh').addEventListener('click', load);
 
   // ---------- Ekspor ----------
-  const HEAD = ['No', 'NIM', 'Nama Lengkap', 'Kelas', 'Status', 'Waktu Submit (WIB)', 'Jumlah Pengiriman', 'Link Folder Drive'];
-  const toRow = (d, i) => [i + 1, d.nim, d.nama, d.kelas || '', d.status, d.waktu ? fmtWaktu(d.waktu).replace(' WIB', '') : '', d.jumlahKirim || 0, d.folderUrl || ''];
+  const HEAD = ['No', 'NIM', 'Nama Lengkap', 'Kode Soal', 'Kelas', 'Status', 'Waktu Submit (WIB)', 'Jumlah Pengiriman', 'Link Folder Drive'];
+  const toRow = (d, i) => [i + 1, d.nim, d.nama, d.kode || '', d.kelas || '', d.status, d.waktu ? fmtWaktu(d.waktu).replace(' WIB', '') : '', d.jumlahKirim || 0, d.folderUrl || ''];
   const stamp = () => { const n = new Date(); const p = (x) => String(x).padStart(2, '0'); return n.getFullYear() + p(n.getMonth() + 1) + p(n.getDate()) + '_' + p(n.getHours()) + p(n.getMinutes()); };
 
   function download(blob, name) {
@@ -342,7 +344,7 @@
     const rows = filtered().map(toRow);
     if (!rows.length) return alert('Tidak ada data untuk diekspor.');
     const ws = XLSX.utils.aoa_to_sheet([HEAD].concat(rows));
-    ws['!cols'] = [{ wch: 5 }, { wch: 16 }, { wch: 30 }, { wch: 10 }, { wch: 9 }, { wch: 20 }, { wch: 10 }, { wch: 50 }];
+    ws['!cols'] = [{ wch: 5 }, { wch: 16 }, { wch: 30 }, { wch: 10 }, { wch: 10 }, { wch: 9 }, { wch: 20 }, { wch: 10 }, { wch: 50 }];
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Rekap');
     XLSX.writeFile(wb, 'rekap_pengumpulan_' + stamp() + '.xlsx');
