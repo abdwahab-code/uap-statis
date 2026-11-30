@@ -119,6 +119,27 @@
   </p>
   <p id="nim-error" class="mt-1 text-xs text-red-600"></p>
 </div>
+
+<!-- Kode soal -->
+<div>
+  <label for="kode" class="block text-sm font-medium text-slate-700">
+    Kode soal <span class="text-red-600">*</span>
+  </label>
+  <select
+    id="kode"
+    class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base outline-none transition focus:border-forest-600 focus:ring-2 focus:ring-forest-200"
+  >
+    <option value="">Pilih kode soal</option>
+    <option value="A">A</option>
+    <option value="B">B</option>
+    <option value="C">C</option>
+    <option value="D">D</option>
+    <option value="E">E</option>
+    <option value="F">F</option>
+  </select>
+  <p class="mt-1 text-xs text-slate-500">Sesuai kode soal yang tertera pada lembar soal Anda.</p>
+  <p id="err-kode" class="mt-1 hidden text-xs text-red-600"></p>
+</div>
       </section>
 
       <section class="space-y-4">
@@ -284,10 +305,13 @@
   setErr('nim', '');
 });
 
+  $('kode').addEventListener('change', () => setErr('kode', ''));
+
   function validateAll() {
     let first = null;
     const nama = $('nama').value.replace(/\s+/g, ' ').trim();
     const nim = $('nim').value.trim();
+    const kode = $('kode').value;
 
     if (nama.length < 3 && nama !== '##') {
   setErr('nama', 'Silakan pilih nama mahasiswa.');
@@ -296,6 +320,7 @@
   setErr('nama', '');
 }
     if (!/^\d{5,20}$/.test(nim)) { setErr('nim', 'NIM wajib diisi dan hanya berisi angka.'); first = first || $('nim'); } else setErr('nim', '');
+    if (!/^[A-F]$/.test(kode)) { setErr('kode', 'Pilih kode soal.'); first = first || $('kode'); } else setErr('kode', '');
 
     FILES.forEach((f) => {
       const err = checkFile(f, selected[f.key]);
@@ -428,6 +453,7 @@
 
     const nama = $('nama').value.replace(/\s+/g, ' ').trim();
     const nim = $('nim').value.trim();
+    const kode = $('kode').value;
 
     uploading = true;
     $('btnSubmit').disabled = true;
@@ -440,18 +466,19 @@
         const f = FILES[i], file = selected[f.key];
         setStep(i, 'active', 'Mengunggah ' + fmtSize(file.size));
         const data = await toBase64(file);
-        await withRetry(() => callApi({ action: 'upload', nim, nama, files: [{ key: f.key, filename: file.name, data }] }), 2);
+        await withRetry(() => callApi({ action: 'upload', nim, nama, kode, files: [{ key: f.key, filename: file.name, data }] }), 2);
         setStep(i, 'done', 'Selesai');
       }
       stepNow = FILES.length;
       setStep(stepNow, 'active', '');
-      const r = await withRetry(() => callApi({ action: 'finalize', nim, nama }), 2);
+      const r = await withRetry(() => callApi({ action: 'finalize', nim, nama, kode }), 2);
       setStep(stepNow, 'done', '');
 
       showResult(true, 'Jawaban berhasil dikirim',
         'Keempat berkas sudah tersimpan. Simpan tangkapan layar ini sebagai bukti. Jika perlu mengganti berkas, kirim ulang dengan NIM yang sama.',
         `<p><span class="text-slate-500">Nama</span><br><span class="font-semibold">${esc(nama)}</span></p>
          <p class="mt-2"><span class="text-slate-500">NIM</span><br><span class="font-semibold">${esc(nim)}</span></p>
+         <p class="mt-2"><span class="text-slate-500">Kode soal</span><br><span class="font-semibold">${esc(kode)}</span></p>
          <p class="mt-2"><span class="text-slate-500">Waktu tercatat (WIB)</span><br><span class="font-semibold">${esc(r.timestamp || '')}</span></p>`);
     } catch (err) {
       setStep(stepNow, 'fail', 'Gagal');
